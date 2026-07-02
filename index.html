@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Toko Belanja WAHYU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    .cart-quantity-btn {
+      transition: all 0.2s ease;
+    }
+    .cart-quantity-btn:hover {
+      background-color: #e5e7eb !important;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans">
+  <!-- Navbar -->
+  <nav class="bg-white shadow sticky top-0 z-50">
+    <div class="container mx-auto px-6 flex justify-between items-center h-16">
+      <div class="flex items-center gap-6">
+        <img src="wp.png" alt="Logo" class="h-20 w-16 cursor-pointer" onclick="navigate('home')">
+        <div class="relative w-64 md:w-96 hidden md:block">
+          <input type="text" id="searchInput" placeholder="Cari produk..." oninput="handleSearch()" class="w-full border rounded-lg pl-4 pr-10 py-2 focus:ring-2 focus:ring-green-500 focus:outline-none">
+          <span class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">🔍</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="navigate('home')" class="text-sm font-semibold hover:text-green-600">Beranda</button>
+        <button onclick="navigate('shop')" class="text-sm font-semibold hover:text-green-600">Belanja</button>
+        <button onclick="navigate('about')" class="text-sm font-semibold hover:text-green-600">Tentang Kami</button>
+        <button onclick="navigate('profile')" class="px-6 py-2 rounded-lg bg-green-500 text-white hover:bg-green-600">Profil Saya</button>
+        <button onclick="toggleCart()" class="relative text-green-600 hover:text-green-700 font-semibold">🛒 <span id="cartCount">(0)</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="content" class="container mx-auto px-6 py-8"></main>
+
+  <!-- Sidebar Keranjang -->
+  <aside id="cartSidebar" class="fixed top-0 right-0 w-80 bg-white shadow-lg h-full transform translate-x-full transition-transform z-50 overflow-y-auto">
+    <div class="p-4 flex justify-between items-center border-b">
+      <h2 class="text-lg font-bold">Keranjang</h2>
+      <button onclick="toggleCart()" class="text-2xl">&times;</button>
+    </div>
+    <div id="cartItems" class="p-4 space-y-4"></div>
+    <div class="p-4 border-t">
+      <div class="flex justify-between mb-4">
+        <span class="font-semibold">Total:</span>
+        <span id="cartTotal" class="font-bold text-green-600">Rp 0</span>
+      </div>
+      <button onclick="navigate('checkout'); toggleCart();" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 font-semibold">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Modal Detail Produk Modern -->
+  <div id="productModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50 p-4">
+    <div class="bg-white rounded-xl p-6 max-w-5xl w-full relative flex flex-col md:flex-row gap-8 animate-fadeIn">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-2xl text-gray-700 hover:text-red-500 transition-colors">
+        <i class="fas fa-times"></i>
+      </button>
+      
+      <!-- Bagian Gambar Produk -->
+      <div class="w-full md:w-1/2 flex flex-col gap-4">
+        <div class="bg-gray-100 rounded-xl p-6 flex items-center justify-center h-96">
+          <img id="modalImage" src="" alt="Gambar produk" class="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105">
+        </div>
+        <div class="flex gap-2">
+          <div class="w-16 h-16 bg-gray-100 rounded-lg cursor-pointer border-2 border-green-500 p-1">
+            <img id="modalImage" src="" alt="Thumbnail" class="w-full h-full object-contain">
+          </div>
+          <div class="w-16 h-16 bg-gray-100 rounded-lg cursor-pointer hover:border-green-500 border-2 border-transparent p-1">
+            <img src="https://via.placeholder.com/100" alt="Thumbnail" class="w-full h-full object-contain">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Bagian Detail Produk -->
+      <div class="w-full md:w-1/2 flex flex-col">
+        <div class="flex-1">
+          <div class="flex justify-between items-start">
+            <div>
+              <p id="modalCategory" class="text-green-600 font-medium text-sm mb-1"></p>
+              <h2 id="modalTitle" class="text-2xl font-bold mb-2 leading-tight"></h2>
+            </div>
+            <button class="text-gray-400 hover:text-red-500">
+              <i class="far fa-heart text-xl"></i>
+            </button>
+          </div>
+          
+          <div class="flex items-center mb-4">
+            <div class="flex text-yellow-400 mr-2">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+            <span class="text-gray-500 text-sm">(142 ulasan)</span>
+          </div>
+          
+          <div id="modalPrice" class="mb-4"></div>
+          
+          <div class="flex items-center gap-2 mb-6">
+            <div class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full flex items-center">
+              <i class="fas fa-check-circle mr-1"></i>
+              <span>Stok Tersedia</span>
+            </div>
+            <div class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full flex items-center">
+              <i class="fas fa-shipping-fast mr-1"></i>
+              <span>Gratis Ongkir</span>
+            </div>
+          </div>
+          
+          <div class="mb-6">
+            <h3 class="font-semibold mb-2 text-gray-800">Deskripsi Produk</h3>
+            <p id="modalDescription" class="text-gray-600 text-sm leading-relaxed"></p>
+          </div>
+          
+          <div class="mb-6">
+            <h3 class="font-semibold mb-2 text-gray-800">Spesifikasi</h3>
+            <div class="grid grid-cols-2 gap-2 text-sm">
+              <div class="flex">
+                <span class="text-gray-500 w-24">Merek</span>
+                <span class="text-gray-700">: Official Store</span>
+              </div>
+              <div class="flex">
+                <span class="text-gray-500 w-24">Kondisi</span>
+                <span class="text-gray-700">: Baru</span>
+              </div>
+              <div class="flex">
+                <span class="text-gray-500 w-24">Berat</span>
+                <span class="text-gray-700">: 500g</span>
+              </div>
+              <div class="flex">
+                <span class="text-gray-500 w-24">Garansi</span>
+                <span class="text-gray-700">: 1 Tahun</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mb-6">
+            <h3 class="font-semibold mb-2 text-gray-800">Lokasi Pengiriman</h3>
+            <div class="flex items-center">
+              <i class="fas fa-map-marker-alt text-red-500 mr-2"></i>
+              <span id="modalLocation" class="text-gray-600">Jakarta Pusat, DKI Jakarta</span>
+              <button class="text-green-600 text-sm ml-4 hover:underline">Ubah</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Aksi Pembelian -->
+        <div class="border-t pt-4">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Jumlah</label>
+              <div class="flex items-center border rounded-lg overflow-hidden w-32">
+                <button class="px-3 py-2 bg-gray-100 hover:bg-gray-200" onclick="changeQuantity(-1)">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <input type="number" id="quantityInput" value="1" min="1" class="w-full px-2 py-2 text-center focus:outline-none">
+                <button class="px-3 py-2 bg-gray-100 hover:bg-gray-200" onclick="changeQuantity(1)">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+              <span id="stokInfo" class="text-gray-500 text-xs mt-1"></span>
+            </div>
+            <div class="text-right">
+              <p class="text-xs text-gray-500">Subtotal</p>
+              <p id="subtotalPrice" class="text-lg font-bold text-green-600"></p>
+            </div>
+          </div>
+          
+          <div class="flex gap-3">
+            <button onclick="addToCart()" class="flex-1 bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 font-semibold flex items-center justify-center gap-2 transition-colors">
+              <i class="fas fa-shopping-cart"></i>
+              <span>+ Keranjang</span>
+            </button>
+            <button onclick="buyNow()" class="flex-1 bg-yellow-500 text-white py-3 rounded-lg hover:bg-yellow-600 font-semibold flex items-center justify-center gap-2 transition-colors">
+              <i class="fas fa-bolt"></i>
+              <span>Beli Sekarang</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
