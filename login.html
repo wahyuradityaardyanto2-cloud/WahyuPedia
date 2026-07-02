@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - WAHYUPEDIA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #098a1a;
+            --primary-light: #20c52d;
+            --secondary: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f7fa;
+        }
+        
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .auth-left {
+            background: linear-gradient(135deg, #16c85d 0%, #8fad9e 100%);
+            color: white;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .auth-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        
+        .auth-title {
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .auth-form .form-control {
+            height: 50px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding-left: 15px;
+        }
+        
+        .auth-form .form-control:focus {
+            box-shadow: none;
+            border-color: var(--primary);
+        }
+        
+        .btn-auth {
+            height: 50px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+        }
+        
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .divider-text {
+            padding: 0 1rem;
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+        
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 50px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .social-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--gray);
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="auth-card">
+                        <div class="row g-0">
+                            <div class="col-lg-6 d-none d-lg-block">
+                                <div class="auth-left">
+                                    <a href="index.html" class="auth-brand">WAHYUPEDIA</a>
+                                    <h1 class="auth-title">Welcome Back!</h1>
+                                    <p>Login to access your account and continue shopping with WAHYUPEDIA. Enjoy exclusive member benefits and faster checkout.</p>
+                                    <div class="mt-5 pt-3">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <i class="fas fa-check-circle me-2"></i>
+                                            <span>Fast and secure checkout</span>
+                                        </div>
+                                        <div class="d-flex align-items-center mb-3">
+                                            <i class="fas fa-check-circle me-2"></i>
+                                            <span>Access your order history</span>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-check-circle me-2"></i>
+                                            <span>Exclusive member discounts</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="p-5">
+                                    <div class="text-center mb-5">
+                                        <h2 class="fw-bold">Login</h2></a>
+                                        <p class="text-muted">Enter your credentials to access your account</p>
+                                    </div></a>
+                                    
+                                    <form class="auth-form">
+                                        <div class="mb-4">
+                                            <label for="email" class="form-label">Email Address</label>
+                                            <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                                        </div>
+                                        <div class="mb-4">
+                                            <label for="password" class="form-label">Password</label>
+                                            <input type="password" class="form-control" id="password" placeholder="••••••••">
+                                            <div class="text-end mt-2">
+                                                <a href="#" class="text-primary text-decoration-none">Forgot password?</a>
+                                            </div>
+                                        </div>
+                                        <div class="mb-4 form-check">
+                                            <input type="checkbox" class="form-check-input" id="remember">
+                                            <label class="form-check-label" for="remember">Remember me</label>
+                                        </div>
+                                        <a href="halutama.html" class="btn btn-primary btn-auth w-100 mb-3">Login</a>
+                                    </form>
+                                    
+                                    <div class="divider">
+                                        <span class="divider-text">OR CONTINUE WITH</span>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <a href="#" class="social-btn">
+                                            <i class="fab fa-google me-2"></i> Google
+                                        </a>
+                                        <a href="#" class="social-btn">
+                                            <i class="fab fa-facebook-f me-2"></i> Facebook
+                                        </a>
+                                    </div>
+                                    
+                                    <div class="auth-footer">
+                                        Don't have an account? <a href="index3.html" class="text-primary text-decoration-none">Sign up</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

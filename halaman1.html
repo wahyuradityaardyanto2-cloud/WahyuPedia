@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAHYUPEDIA - Modern Shopping App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6c5ce7',
+                        secondary: '#a29bfe',
+                        dark: '#2d3436',
+                        light: '#f5f6fa',
+                        success: '#00b894',
+                        danger: '#d63031',
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .perspective-1000 {
+                perspective: 1000px;
+            }
+            .rotate-y-15 {
+                transform: perspective(1000px) rotateY(-15deg);
+            }
+            .rotate-y-0 {
+                transform: perspective(1000px) rotateY(0deg);
+            }
+            .bg-gradient-shop {
+                background: linear-gradient(135deg, #8db781 0%, #7ce363 100%);
+            }
+            .bg-gradient-primary {
+                background: linear-gradient(135deg, #40a038 0%, #40a038 100%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-light text-dark font-sans">
+    <!-- Header -->
+<header class="bg-white shadow-md fixed w-full z-50">
+    <div class="container mx-auto px-5">
+        <nav class="flex justify-between items-center py-4">
+            <div class="flex items-center">
+                <!-- Logo Image - Diperbesar -->
+                <img src="logo.png" alt="WAHYUPEDIA Logo" class="h-16 w-auto mr-4">
+                <!-- Text Logo - Diperbesar dan disesuaikan -->
+                <span class="text-green-600 text-3xl font-bold">WAHYUPEDIA</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#features" class="font-medium hover:text-primary transition-colors">Features</a>
+                <a href="#products" class="font-medium hover:text-primary transition-colors">Products</a>
+                <a href="#testimonials" class="font-medium hover:text-primary transition-colors">Reviews</a>
+                <a href="#download" class="font-medium hover:text-primary transition-colors">Download</a>
+                <a href="halaman2.html"><button class="bg-green-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-[#698d77] hover:shadow-lg hover:-translate-y-0.5 transition-all text-lg">
+                    Get Started
+                </button></a>
+            </div>
+            <button class="md:hidden text-primary text-3xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </div>
+</header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-shop pt-36 pb-20">
+        <div class="container mx-auto px-5 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12 mb-10 md:mb-0 text-center md:text-left">
+                <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-5">Shop Smarter, Not Harder</h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-lg mx-auto md:mx-0">
+                    Discover millions of products at your fingertips with ShopEasy - the modern shopping app that brings the mall to your phone.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+                    <a href="#" class="bg-dark text-white px-5 py-3 rounded-lg flex items-center hover:shadow-lg hover:-translate-y-1 transition-all">
+                        <i class="fab fa-apple text-2xl mr-3"></i>
+                        <div class="text-left">
+                            <div class="text-xs">Download on the</div>
+                            <div class="font-semibold">App Store</div>
+                        </div>
+                    </a>
+                    <a href="#" class="bg-dark text-white px-5 py-3 rounded-lg flex items-center hover:shadow-lg hover:-translate-y-1 transition-all">
+                        <i class="fab fa-google-play text-2xl mr-3"></i>
+                        <div class="text-left">
+                            <div class="text-xs">Get it on</div>
+                            <div class="font-semibold">Google Play</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 perspective-1000">
+                <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                     alt="ShopEasy App" 
+                     class="w-full rounded-2xl shadow-xl rotate-y-15 hover:rotate-y-0 transition-transform duration-500">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 bg-white" id="features">
+        <div class="container mx-auto px-5">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold mb-4">Why Choose WAHYUPEDIA</h2>
+                <p class="text-gray-600">We've reimagined online shopping to give you the best experience possible</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-light p-8 rounded-xl text-center hover:-translate-y-2 hover:shadow-xl transition-all">
+                    <div class="bg-green-600 w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-5">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Lightning Fast</h3>
+                    <p class="text-gray-600">Our optimized platform ensures you can browse and checkout in record time.</p>
+                </div>
+                <div class="bg-light p-8 rounded-xl text-center hover:-translate-y-2 hover:shadow-xl transition-all">
+                    <div class="bg-green-600 w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-5">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Secure Payments</h3>
+                    <p class="text-gray-600">Bank-level encryption keeps your transactions and data safe at all times.</p>
+                </div>
+                <div class="bg-light p-8 rounded-xl text-center hover:-translate-y-2 hover:shadow-xl transition-all">
+                    <div class="bg-green-600 w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-5">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Exclusive Deals</h3>
+                    <p class="text-gray-600">Get access to members-only discounts and flash sales before anyone else.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="py-20 bg-gray-50" id="products">
+        <div class="container mx-auto px-5">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold mb-4">Trending Products</h2>
+                <p class="text-gray-600">Discover what everyone is shopping for right now</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:-translate-y-2 hover:shadow-xl transition-all relative">
+                    <div class="absolute top-3 right-3 bg-success text-white px-2 py-1 rounded text-xs font-semibold">Popular</div>
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg" 
+                             alt="Product" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-5">
+                        <div class="text-primary text-xs font-semibold uppercase mb-1">Clothing</div>
+                        <h3 class="font-semibold mb-2">Fjallraven Backpack</h3>
+                        <div class="text-yellow-400 mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="text-gray-500 text-sm ml-1">(120)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold">$109.95</span>
+                            <button class="bg-green-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#5649c0] hover:rotate-12 transition-all">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:-translate-y-2 hover:shadow-xl transition-all">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_.jpg" 
+                             alt="Product" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-5">
+                        <div class="text-primary text-xs font-semibold uppercase mb-1">Men's Clothing</div>
+                        <h3 class="font-semibold mb-2">Mens Casual Premium</h3>
+                        <div class="text-yellow-400 mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span class="text-gray-500 text-sm ml-1">(259)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold">$22.30</span>
+                            <button class="bg-green-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#5b8960] hover:rotate-12 transition-all">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:-translate-y-2 hover:shadow-xl transition-all relative">
+                    <div class="absolute top-3 right-3 bg-success text-white px-2 py-1 rounded text-xs font-semibold">Sale</div>
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg" 
+                             alt="Product" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-5">
+                        <div class="text-primary text-xs font-semibold uppercase mb-1">Men's Clothing</div>
+                        <h3 class="font-semibold mb-2">Mens Cotton Jacket</h3>
+                        <div class="text-yellow-400 mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span class="text-gray-500 text-sm ml-1">(500+)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold">$55.99</span>
+                            <button class="bg-green-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#5649c0] hover:rotate-12 transition-all">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:-translate-y-2 hover:shadow-xl transition-all">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_.jpg" 
+                             alt="Product" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-5">
+                        <div class="text-primary text-xs font-semibold uppercase mb-1">Jewelry</div>
+                        <h3 class="font-semibold mb-2">Dragonstone Bracelet</h3>
+                        <div class="text-yellow-400 mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span class="text-gray-500 text-sm ml-1">(430)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold">$695.00</span>
+                            <button class="bg-green-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#5649c0] hover:rotate-12 transition-all">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-white" id="testimonials">
+        <div class="container mx-auto px-5">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold mb-4">What Our Customers Say</h2>
+                <p class="text-gray-600">Don't just take our word for it - hear from our happy shoppers</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-light p-8 rounded-xl relative">
+                    <div class="text-secondary text-6xl opacity-20 absolute top-5 left-5">"</div>
+                    <div class="relative z-10 mb-6 italic">
+                        <p>I've tried many shopping apps but ShopEasy is by far the best. The interface is intuitive and checkout takes seconds. Plus, their customer service is amazing!</p>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah J." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Sarah Johnson</h4>
+                            <p class="text-sm text-gray-500">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-light p-8 rounded-xl relative">
+                    <div class="text-secondary text-6xl opacity-20 absolute top-5 left-5">"</div>
+                    <div class="relative z-10 mb-6 italic">
+                        <p>The personalized recommendations are spot on! I've discovered so many great products I wouldn't have found otherwise. The app saves me time and money.</p>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael T." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Michael Thompson</h4>
+                            <p class="text-sm text-gray-500">Power User</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-light p-8 rounded-xl relative">
+                    <div class="text-secondary text-6xl opacity-20 absolute top-5 left-5">"</div>
+                    <div class="relative z-10 mb-6 italic">
+                        <p>As someone who shops online frequently, I appreciate how fast and reliable ShopEasy is. The order tracking is detailed and accurate. Highly recommend!</p>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Emma L." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Emma Lopez</h4>
+                            <p class="text-sm text-gray-500">Frequent Shopper</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 bg-gradient-primary text-white text-center" id="download">
+        <div class="container mx-auto px-5">
+            <h2 class="text-3xl font-bold mb-5">Ready to Transform Your Shopping Experience?</h2>
+            <p class="text-lg opacity-90 max-w-2xl mx-auto mb-8">
+                Join millions of happy customers who shop smarter with ShopEasy. Download the app today and get 20% off your first order!
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:shadow-lg hover:-translate-y-1 transition-all">
+                    Get Started
+                </button>
+                <button class="bg-transparent border-2 border-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition-all">
+                    Learn More
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-5">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+                <div>
+                    <h3 class="text-lg font-semibold mb-5 pb-2 relative after:absolute after:left-0 after:bottom-0 after:w-10 after:h-0.5 after:bg-primary">ShopEasy</h3>
+                    <p class="text-gray-400 mb-5">The modern shopping app that brings the mall to your phone. Discover, shop, and save with ease.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-5 pb-2 relative after:absolute after:left-0 after:bottom-0 after:w-10 after:h-0.5 after:bg-primary">Shop</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">All Products</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Featured Items</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Sale Items</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-5 pb-2 relative after:absolute after:left-0 after:bottom-0 after:w-10 after:h-0.5 after:bg-primary">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Shipping Info</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Returns & Exchanges</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-5 pb-2 relative after:absolute after:left-0 after:bottom-0 after:w-10 after:h-0.5 after:bg-primary">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 border-t border-gray-700 text-center text-gray-400 text-sm">
+                &copy; 2025 WAHYUPEDIA. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mobile menu toggle (would need more implementation)
+        document.querySelector('.md\\:hidden').addEventListener('click', function() {
+            // Implement mobile menu toggle functionality here
+            console.log('Mobile menu clicked');
+        });
+
+        // Fetch products from FakeStoreAPI (example)
+        /*
+        fetch('https://fakestoreapi.com/products')
+            .then(res => res.json())
+            .then(products => {
+                // Process and display products
+                console.log(products);
+            });
+        */
+    </script>
+</body>
+</html>
